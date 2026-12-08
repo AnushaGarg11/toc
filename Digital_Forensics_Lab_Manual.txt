@@ -1,0 +1,1232 @@
+==============================================================================
+DIGITAL FORENSICS LAB MANUAL
+Practicals 1 to 8: Steps, Observation, Conclusion, Explanation, Viva Q&A and Description
+==============================================================================
+
+CONTENTS
+  Q1. Autopsy Case Creation for Sealed 16GB USB (Evidence #001), Chain-of-Custody Form and Sample Section 65B Certificate
+  Q2. Complete and Document the Autopsy Case: Evidence Handling and Case Notes
+  Q3. WinHex and Hex Workshop: File Headers and Hex Examination
+  Q4. FTK Imager: Acquire Volatile Memory (RAM)
+  Q5. Autopsy: Download, Installation Guide and How to Use It
+  Q6. Wireshark: Capture and Analyse HTTP Traffic in the Prescribed Environment
+  Q7. Volatility: Download, Installation Guide and How to Use It
+  Q8. Registry Explorer (Eric Zimmerman's Tools): Windows Registry Analysis
+  PART B. Explanation of all 8 practicals
+  PART C. Possible viva questions with answers
+  PART D. Description of all 8 practicals
+
+==============================================================================
+Q1. Autopsy Case Creation for Sealed 16GB USB (Evidence #001),
+Chain-of-Custody Form and Sample Section 65B Certificate
+==============================================================================
+
+AIM:
+  To create a new case in Autopsy for a sealed 16GB USB drive (Evidence #001), prepare
+  the chain-of-custody form, and draft a sample Section 65B certificate.
+
+REQUIREMENTS:
+  - Windows PC (forensic workstation) with Autopsy installed
+  - Hardware write blocker (or software write-block)
+  - FTK Imager (to create the forensic image)
+  - Sealed 16GB USB drive, evidence bag, seal/tamper tape, camera
+  - Chain-of-custody form, pen, case notes sheet
+
+STEPS TO PERFORM:
+
+  Step 1: Receive and inspect the evidence
+      Do not plug the USB in yet. Check that the evidence bag/seal is intact. Photograph
+      the sealed USB from all sides (front, back, seal number, label).
+
+  Step 2: Record the evidence details
+      Note: Evidence No. #001, make/model, serial number, capacity (16 GB), colour, seal
+      number, date/time of receipt, place of seizure and the name of the person who
+      handed it over.
+
+  Step 3: Fill the chain-of-custody form (Part 1)
+      Enter the case details and the first entry: who seized it, who handed it over, who
+      received it, date/time, purpose and storage location. Sign the form (see the
+      sample form below).
+
+  Step 4: Break the seal in front of a witness
+      Cut the seal, photograph the open seal, record the seal number in the notes, then
+      re-seal the original in a new bag after imaging. Note the time of opening.
+
+  Step 5: Connect the USB through a write blocker
+      Attach the write blocker to the workstation first, then connect the USB to the
+      write blocker. This prevents any change to the original data.
+
+  Step 6: Create a forensic image with FTK Imager
+      File > Create Disk Image > Physical Drive > select the 16GB USB > Add > choose E01
+      (or Raw/dd) > fill Case Number (e.g. CASE-001), Evidence Number (001),
+      Description, Examiner > choose destination folder and image name > Start. Tick
+      'Verify images after they are created'.
+
+  Step 7: Record the hash values
+      Copy the MD5 and SHA-1 hash of the source drive and of the image from the FTK
+      result window. They must match. Write them on the case notes and the CoC form.
+
+  Step 8: Open Autopsy and start a new case
+      Launch Autopsy > click 'New Case'.
+
+  Step 9: Enter case information
+      Case Name: Case001_USB_Evidence001. Base Directory: choose a folder on the
+      forensic drive (e.g. D:\Cases). Case Type: Single-user. Click Next.
+
+  Step 10: Enter optional details
+      Case Number: CASE-001. Examiner Name, phone and e-mail, and notes (e.g. 'Sealed
+      16GB USB, Evidence #001'). Click Finish.
+
+  Step 11: Add the data source
+      'Add Data Source' wizard > Select Host (use the generated host name) > choose
+      'Disk Image or VM File' > browse to the .E01 image created in Step 6 > select the
+      time zone (Asia/Kolkata) > Next.
+
+  Step 12: Configure ingest modules
+      Select the modules: Recent Activity, Hash Lookup, File Type Identification,
+      Extension Mismatch Detector, Embedded File Extractor, Keyword Search, Exif Parser,
+      Email Parser, Encryption Detection, Interesting Files Identifier. Click Next and
+      then Finish.
+
+  Step 13: Wait for ingest to complete
+      Watch the progress bar at the bottom-right. When it finishes, the data source
+      appears in the left tree (Data Sources > the image > volume > files).
+
+  Step 14: Verify the image integrity inside Autopsy
+      Right-click the data source > 'Image/Volume Details' (or check the Hash value in
+      the file metadata). Confirm that the MD5 matches the value recorded in Step 7.
+
+  Step 15: Draft the Section 65B certificate
+      Use the sample certificate given below. Fill in the examiner's details, device
+      details, hash values and tools used, then sign and date it.
+
+  Step 16: Seal and store the evidence
+      Place the original USB in an anti-static evidence bag, seal it, write the new seal
+      number, update the CoC form and store it in the evidence locker. Work only on the
+      image from now on.
+
+SAMPLE CHAIN-OF-CUSTODY FORM:
+
+  Case No.  |  CASE-001
+  Evidence No.  |  #001
+  Description of Evidence  |  16 GB USB flash drive (sealed), make/model: ________  Serial No.: ________
+  Seal Number (on receipt)  |  ________
+  Place of Seizure  |  ________
+  Date/Time of Seizure  |  __/__/____  __:__ hrs
+  Seized By (Name/Designation)  |  ________
+  Hash Value (MD5 / SHA-1 / SHA-256)  |  Source: ________   Image: ________
+
+
+  S.No  |  Date & Time  |  Released By (Name & Sign)  |  Received By (Name & Sign)  |  Purpose of Transfer  |  Seal No.  |  Location / Remarks
+  ----------------------------------------------------------------------
+  1  |  __/__/____ __:__  |  Seizing Officer  |  Forensic Examiner  |  Acquisition and analysis  |  ____  |  Lab, seal intact
+  2  |  __/__/____ __:__  |  Forensic Examiner  |  Evidence Custodian  |  Storage  |  ____  |  Evidence locker no. __
+  3  |  -  |  -  |  -  |  -  |  -  |  -
+  4  |  -  |  -  |  -  |  -  |  -  |  -
+
+  Rule: every transfer, opening, imaging and return of the evidence must be entered with
+  date, time and signatures. There must be no gap in the chain.
+
+SAMPLE CERTIFICATE UNDER SECTION 65B (INDIAN EVIDENCE ACT, 1872):
+
+  Note: Section 65B of the Indian Evidence Act, 1872 has been replaced by Section 63 of
+  the Bharatiya Sakshya Adhiniyam, 2023 (in force from 1 July 2024). The certificate has
+  the same purpose: it makes an electronic record admissible. For new cases use the
+  latest prescribed format (Schedule to the BSA, with Part A by the person in charge of
+  the device and Part B by the expert, including the hash value). The sample below
+  follows the classic 65B(4) structure used in lab practice.
+
+  ------------------------------------------------------------------------
+  | CERTIFICATE UNDER SECTION 65B OF THE INDIAN EVIDENCE ACT, 1872
+  | [Section 63(4), Bharatiya Sakshya Adhiniyam, 2023]
+  |
+  | Case No.: CASE-001 FIR/Ref. No.: ________
+  |
+  | I, ______________ (name), S/o ______________, designation ______________, working
+  | at ______________, aged ____ years, do hereby solemnly affirm and state as
+  | follows:
+  |
+  | 1. I am the person responsible for the operation and management of the forensic
+  | computer used for examination of the electronic record described below, and I am
+  | competent to give this certificate.
+  | 2. The electronic record is the forensic image of a 16 GB USB flash drive,
+  | Evidence No. #001, make/model ________, serial no. ________, received sealed (seal
+  | no. ________) on __/__/____.
+  | 3. The image file is named 'Case001_USB_Evidence001.E01', created on __/__/____ at
+  | __:__ hrs using FTK Imager v____ through a hardware write blocker, and analysed
+  | using Autopsy v____.
+  | 4. Hash value of the original device: MD5 ____________________ ; SHA-256
+  | ____________________. Hash value of the image: MD5 ____________________ ; SHA-256
+  | ____________________. Both values match, which shows that the record is identical
+  | to the original.
+  | 5. The computer/device was in lawful and regular use for creating, storing and
+  | processing information, and during the relevant period it was operating properly.
+  | Any period of malfunction did not affect the electronic record or the accuracy of
+  | its contents.
+  | 6. The information contained in the electronic record is a true reproduction of
+  | the information fed into the device in the ordinary course of activities.
+  | 7. The electronic record was produced by the computer in the course of the process
+  | described above and has not been altered.
+  |
+  | I state that the above is true and correct to the best of my knowledge and belief.
+  |
+  | Place: ____________ Signature: ______________
+  | Date: __/__/____ Name: ______________
+  |  Designation: ______________
+  ------------------------------------------------------------------------
+
+OBSERVATION:
+  The sealed USB was inspected, photographed and logged. The forensic image hash matched
+  the source hash. Autopsy created the case and listed the volume, files and deleted
+  files from the image. The CoC form and 65B certificate were completed.
+
+CONCLUSION:
+  A forensic case was correctly created for Evidence #001 with an unbroken chain of
+  custody, a verified image and a 65B certificate, so the evidence is properly
+  documented and legally presentable.
+
+==============================================================================
+Q2. Complete and Document the Autopsy Case: Evidence Handling and Case Notes
+==============================================================================
+
+AIM:
+  To analyse the data source in the existing Autopsy case, record findings, follow
+  proper evidence handling and prepare case notes and a final report.
+
+REQUIREMENTS:
+  - Autopsy case from Q1 (image of Evidence #001)
+  - Case notes sheet / text editor
+  - Chain-of-custody form
+  - Evidence storage bags and locker
+
+STEPS TO PERFORM:
+
+  Step 1: Open the existing case
+      Autopsy > 'Open Recent Case' or 'Open Case' > select the .aut file in the case
+      folder.
+
+  Step 2: Confirm the case details
+      Case > Case Properties: check the case name, number and examiner. Note the date
+      and time you started work in the case notes.
+
+  Step 3: Check the hash of the image
+      Re-verify the MD5/SHA-1 of the image (Data Source > Image Details). Record 'hash
+      verified before analysis'.
+
+  Step 4: Review the Data Source tree
+      Expand Data Sources > image > volume. Check the file system type
+      (FAT32/exFAT/NTFS), total files, allocated and unallocated space.
+
+  Step 5: Review Deleted Files
+      Left panel > Views > Deleted Files > File System. Note the file names, deletion
+      times and sizes.
+
+  Step 6: Review File Types
+      Views > File Types > By Extension and By MIME Type. Check Images, Documents,
+      Archives, Executables.
+
+  Step 7: Check Extension Mismatch
+      Results > Extension Mismatch Detected. Note any file whose extension does not
+      match its real signature.
+
+  Step 8: Run keyword search
+      Top-right Keyword Search box: enter keywords (case-related words, e-mail IDs,
+      URLs). Open the hits and note the file path.
+
+  Step 9: Check Recent Activity and Web results
+      Results > Extracted Content > Web History, Recent Documents, Installed Programs,
+      USB Devices.
+
+  Step 10: Open the Timeline
+      Tools > Timeline. Select the date range and check file creation, access,
+      modification and change times to build an event sequence.
+
+  Step 11: Tag important files
+      Right-click an item > Add File Tag > 'Notable Item' (or Bookmark). Add a comment
+      describing why it is relevant.
+
+  Step 12: Export key evidence files
+      Right-click > Extract File(s). Save into the 'Exports' folder of the case.
+      Calculate and record the hash of each exported file.
+
+  Step 13: Write the case notes
+      Record, in time order: who, what, when, where and how. Use the template given
+      below.
+
+  Step 14: Generate the report
+      Tools > Generate Report > choose HTML Report (or Excel/Files Report) > select
+      Tagged Results > Finish. Open the report and check that the tagged items and
+      comments appear.
+
+  Step 15: Finalise handling
+      Make a copy of the case folder and report on a second drive, hash both copies,
+      update the chain-of-custody form, reseal and store the original evidence, then
+      close the case (Case > Close Case).
+
+EVIDENCE HANDLING RULES (FOLLOW DURING THE WHOLE CASE):
+
+  - Never work on the original evidence. Work on the forensic image only.
+  - Use a write blocker when connecting the original device.
+  - Hash the evidence and the image before and after the analysis and compare.
+  - Label, photograph, seal and store evidence in a secure, access-controlled locker.
+  - Update the chain-of-custody form at every transfer.
+  - Keep at least two copies of the image (working copy and backup).
+  - Record every action, tool and version used in the case notes.
+
+SAMPLE CASE NOTES TEMPLATE:
+
+  Date / Time  |  Action  |  Details / Result
+  ----------------------------------------------------------------------
+  __/__/____ __:__  |  Evidence received  |  Sealed 16GB USB, Evidence #001, seal no. ____ intact
+  __/__/____ __:__  |  Imaging  |  FTK Imager, write blocker used. Image: Case001_USB_Evidence001.E01. MD5: ____ (matches source)
+  __/__/____ __:__  |  Case created  |  Autopsy v____, case 'Case001_USB_Evidence001', image added, ingest modules run
+  __/__/____ __:__  |  Analysis  |  File system: ____. Total files: ____. Deleted files: ____. Mismatched extensions: ____
+  __/__/____ __:__  |  Findings  |  Notable items tagged: ____ (list file names/paths/hash)
+  __/__/____ __:__  |  Report  |  HTML report generated and hash recorded
+  __/__/____ __:__  |  Storage  |  Evidence resealed, seal no. ____, stored in locker ____
+
+OBSERVATION:
+  The case was reopened and the image hash re-verified. Allocated, deleted and
+  mismatched files were identified, key items were tagged and exported, the timeline was
+  built and a report with case notes was generated.
+
+CONCLUSION:
+  The Autopsy case was completed with documented findings, proper evidence handling and
+  an organised report, which preserves integrity and supports presentation in court.
+
+==============================================================================
+Q3. WinHex and Hex Workshop: File Headers and Hex Examination
+==============================================================================
+
+AIM:
+  To examine files in hexadecimal view, identify file headers (magic numbers) and detect
+  files whose extension has been changed.
+
+REQUIREMENTS:
+  - WinHex (X-Ways) and Hex Workshop installed
+  - Sample files: .jpg, .png, .pdf, .docx/.zip, .exe, .gif
+  - A copy of a .jpg renamed to .txt (for the mismatch test)
+
+COMMON FILE SIGNATURES:
+  File Type  |  Extension  |  Header (Hex)  |  Header (ASCII)
+  ----------------------------------------------------------------------
+  JPEG  |  .jpg  |  FF D8 FF E0 / E1  |  ÿØÿà (JFIF) / Exif
+  PNG  |  .png  |  89 50 4E 47 0D 0A 1A 0A  |  ‰PNG
+  GIF  |  .gif  |  47 49 46 38 37/39 61  |  GIF87a / GIF89a
+  PDF  |  .pdf  |  25 50 44 46  |  %PDF
+  ZIP / DOCX / XLSX  |  .zip .docx  |  50 4B 03 04  |  PK
+  Windows EXE/DLL  |  .exe  |  4D 5A  |  MZ
+  BMP  |  .bmp  |  42 4D  |  BM
+  MBR / boot sector  |  -  |  55 AA at offset 0x1FE  |  -
+
+STEPS TO PERFORM:
+
+  Step 1: Prepare the sample files
+      Create a folder 'HexLab' and copy the sample files into it. Make one copy of a JPG
+      and rename it to 'photo.txt' (do not change the content).
+
+  Step 2: Calculate the original hash
+      Note the MD5 of each file (WinHex: Edit > Copy Block or Tools > Compute Hash, or
+      any hash tool). It is used later to prove that the files were not modified.
+
+  Step 3: Open a file in WinHex
+      Start WinHex > File > Open > select 'sample.jpg'. Open in read-only mode (File >
+      Open and choose 'Read-only', or Options > Edit Mode > Read-only).
+
+  Step 4: Study the WinHex window
+      Left: offsets. Middle: hex bytes. Right: ASCII text. Bottom: Data Interpreter
+      shows the selected bytes as integers, dates, etc.
+
+  Step 5: Identify the header
+      Look at the first bytes at offset 0. For a JPEG you will see FF D8 FF E0. Write
+      the first 8 to 16 bytes and the ASCII text.
+
+  Step 6: Find the footer (trailer)
+      Press Ctrl+End to go to the end of the file. A JPEG ends with FF D9. Note it.
+
+  Step 7: Repeat for other files
+      Open the PNG, PDF, ZIP/DOCX, EXE and GIF one by one. Record the header bytes of
+      each in a table.
+
+  Step 8: Test the renamed file
+      Open 'photo.txt' in WinHex. Observe that the header is still FF D8 FF, which
+      proves the real type is JPEG although the extension is .txt.
+
+  Step 9: Search for a hex string
+      Search > Find Hex Values (Ctrl+Alt+X) > type 'FF D8 FF' > Search all. Note the
+      number of occurrences and offsets.
+
+  Step 10: Add bookmarks and notes
+      Select the header bytes > right-click > Add Bookmark (Alt+B). Write a short
+      comment such as 'JPEG SOI header'.
+
+  Step 11: Examine a disk or image sector (optional)
+      Tools > Open Disk (F9) or File > Open the .E01/.dd image. Go to sector 0 and look
+      for the partition table and the 55 AA signature at offset 0x1FE.
+
+  Step 12: Open the same file in Hex Workshop
+      Start Hex Workshop > File > Open > select 'sample.jpg'. Compare the display (hex
+      pane, ASCII pane, Data Inspector).
+
+  Step 13: Use Hex Workshop tools
+      Edit > Find (Ctrl+F) to search hex or text. Tools > Generate Checksum (MD5/SHA-1)
+      for the file. Tools > Compare to compare 'sample.jpg' and 'photo.txt' (they should
+      be identical).
+
+  Step 14: Confirm no modification
+      Recalculate the hash and compare it with Step 2. Do not save any changes. Close
+      both tools without saving.
+
+OBSERVATION:
+  Each file type showed its own signature at offset 0 (JPEG FF D8 FF, PNG 89 50 4E 47,
+  PDF 25 50 44 46, ZIP 50 4B 03 04, EXE 4D 5A). The renamed 'photo.txt' still began with
+  FF D8 FF. Both tools displayed identical hex data and the hash values did not change.
+
+CONCLUSION:
+  File headers identify the true file type regardless of the extension. Hex examination
+  with WinHex and Hex Workshop helps detect renamed or disguised files, which is
+  important in forensic investigation.
+
+==============================================================================
+Q4. FTK Imager: Acquire Volatile Memory (RAM)
+==============================================================================
+
+AIM:
+  To capture the contents of the physical memory (RAM) of a live Windows system using
+  FTK Imager.
+
+REQUIREMENTS:
+  - Live Windows system (target)
+  - FTK Imager (use FTK Imager Lite on a USB drive so nothing is installed on the
+  target)
+  - External USB/HDD with free space greater than the RAM size
+  - Administrator rights
+
+STEPS TO PERFORM:
+
+  Step 1: Plan the acquisition
+      RAM is volatile and is lost on shutdown, so capture it first, before imaging
+      disks. Do not shut down or restart the machine. Note the date, time and system
+      details in the case notes.
+
+  Step 2: Note the RAM size
+      Right-click This PC > Properties (or Settings > System > About) and note
+      'Installed RAM' (e.g. 8 GB). The memory dump will be about this size.
+
+  Step 3: Prepare the destination
+      Connect the external drive. Make sure it has more free space than the RAM size and
+      is formatted NTFS or exFAT (FAT32 cannot store files larger than 4 GB).
+
+  Step 4: Run FTK Imager from the USB
+      Open the FTK Imager Lite folder on the external drive and right-click FTK
+      Imager.exe > Run as administrator.
+
+  Step 5: Open the memory capture option
+      Menu: File > Capture Memory (or the toolbar memory icon).
+
+  Step 6: Select the destination path
+      Click Browse and choose a folder on the external drive (not on the suspect's
+      drive).
+
+  Step 7: Enter the file name
+      Type a name such as 'Case001_RAM.mem'.
+
+  Step 8: Choose the options
+      Tick 'Include pagefile' (optional but useful, needs extra space). Tick 'Create AD1
+      file' only if you also want an AD1 container (not required).
+
+  Step 9: Start the capture
+      Click 'Capture Memory'. A progress bar appears. Do not use the system during the
+      capture.
+
+  Step 10: Wait for completion
+      When the message 'Memory capture finished successfully' appears, click Close.
+
+  Step 11: Verify the output
+      Check that 'Case001_RAM.mem' (and pagefile.sys if selected) exists and that the
+      size is close to the RAM size.
+
+  Step 12: Hash the memory file
+      Calculate the MD5/SHA-1 of the .mem file (FTK Imager: File > Add Evidence Item >
+      Image File, or use a hash tool). Record it in the case notes and CoC form.
+
+  Step 13: Document and secure
+      Record the start/end time, tool version, examiner name and hash. Safely eject the
+      drive, seal it, label it and update the chain-of-custody form.
+
+  Step 14: Next stage (analysis)
+      Analyse the .mem file with Volatility (see Q7) on the forensic workstation, never
+      on the suspect system.
+
+OBSERVATION:
+  FTK Imager captured the physical memory into 'Case001_RAM.mem'. The file size was
+  about equal to the installed RAM and the capture finished without errors. The hash
+  value was recorded.
+
+CONCLUSION:
+  Volatile memory was acquired successfully with FTK Imager. The RAM dump preserves
+  running processes, network connections and other live data for later analysis with
+  tools such as Volatility.
+
+==============================================================================
+Q5. Autopsy: Download, Installation Guide and How to Use It
+==============================================================================
+
+AIM:
+  To download and install Autopsy and to learn its basic use for analysing a disk image.
+
+REQUIREMENTS:
+  - Windows 10/11 (64-bit) PC, minimum 8 GB RAM (16 GB or more recommended) and enough
+  free disk space
+  - Internet connection
+  - A disk image (.E01/.dd/.raw) or a drive to analyse
+
+STEPS TO PERFORM:
+
+  Step 1: Open the official website
+      Go to https://www.autopsy.com/download/ (Basis Technology / Sleuth Kit). Use only
+      the official site to avoid tampered software.
+
+  Step 2: Download the installer
+      Select the Windows 64-bit installer (.msi) of the latest version (the 4.x series).
+      Also note the SHA-256 value if it is shown on the page.
+
+  Step 3: Verify the download (recommended)
+      Open PowerShell and run: Get-FileHash .\autopsy-4.xx.x-64bit.msi -Algorithm
+      SHA256. Compare it with the value on the website.
+
+  Step 4: Run the installer
+      Double-click the .msi file. If Windows asks for permission, click Yes.
+
+  Step 5: Follow the setup wizard
+      Click Next > accept the licence > keep the default install folder (C:\Program
+      Files\Autopsy-4.xx.x) > Next > Install. Java is bundled, so no separate Java
+      installation is needed on Windows.
+
+  Step 6: Finish the installation
+      Click Finish. A desktop shortcut for Autopsy is created.
+
+  Step 7: Start Autopsy
+      Double-click the Autopsy icon. The Welcome screen shows: New Case, Open Case, Open
+      Recent Case.
+
+  Step 8: Create a new case
+      New Case > enter Case Name and Base Directory > Next > enter Case Number and
+      Examiner > Finish.
+
+  Step 9: Add a data source
+      Choose the source type: Disk Image or VM File, Local Disk, Logical Files or
+      Unallocated Space Image. Browse to the image, set the time zone (Asia/Kolkata) and
+      click Next.
+
+  Step 10: Select ingest modules
+      Select the modules (Recent Activity, Hash Lookup, File Type Identification,
+      Extension Mismatch, Keyword Search, Exif Parser, Email Parser, etc.) > Next >
+      Finish.
+
+  Step 11: Explore the interface
+      Left tree: Data Sources, Views (File Types, Deleted Files, File Size), Results
+      (Extracted Content, Keyword Hits, Hashset Hits, Interesting Items, Tags), Reports.
+      Right-top: the result list. Right-bottom: tabs Hex, Text, Application, File
+      Metadata, Context, Annotations, Other Occurrences.
+
+  Step 12: Search and analyse
+      Use the Keyword Search box (top-right), review Web History, Recent Documents and
+      Deleted Files, open Tools > Timeline to see events by date.
+
+  Step 13: Tag and comment
+      Right-click an item > Add File Tag > Notable Item; add a comment in the
+      Annotations tab.
+
+  Step 14: Generate a report
+      Tools > Generate Report > HTML/Excel/Files Report > select the data (e.g. tagged
+      results) > Finish. Open the report from the folder shown.
+
+  Step 15: Close the case
+      Case > Close Case. The case can be re-opened later from Open Recent Case.
+
+  Linux/macOS note: On Linux and macOS Autopsy needs Java 17 or later (a JavaFX-enabled
+  build such as BellSoft Liberica) and The Sleuth Kit libraries, then the installation
+  script from the Autopsy zip package is run. Always follow the version-specific
+  instructions on the download page, as the requirements can change between releases.
+
+OBSERVATION:
+  Autopsy was installed using the official .msi installer and started without errors. A
+  new case was created, a disk image was added, ingest modules ran, and files, deleted
+  files, keyword hits and a timeline were available for analysis.
+
+CONCLUSION:
+  Autopsy is an easy-to-install, open-source GUI forensic platform. Its case creation,
+  ingest modules, analysis views and reporting features make it suitable for complete
+  disk-image investigation.
+
+==============================================================================
+Q6. Wireshark: Capture and Analyse HTTP Traffic in the Prescribed Environment
+==============================================================================
+
+AIM:
+  To capture network packets, filter HTTP traffic and analyse requests and responses
+  using Wireshark in the prescribed lab environment.
+
+REQUIREMENTS:
+  - Windows/Linux PC with Wireshark (and Npcap on Windows) installed
+  - Lab network or test web server (HTTP, port 80) permitted by the lab
+  - Web browser or curl
+  - Written permission: capture only on the authorised lab network
+
+STEPS TO PERFORM:
+
+  Step 1: Install Wireshark (if not installed)
+      Download from https://www.wireshark.org/download.html, run the installer, accept
+      the defaults and allow the installation of Npcap. Restart if asked.
+
+  Step 2: Start Wireshark
+      Run Wireshark (as administrator on Windows). The home screen lists the available
+      interfaces with a live activity graph.
+
+  Step 3: Select the interface
+      Choose the interface that shows traffic (Wi-Fi or Ethernet, or the lab/loopback
+      adapter). Double-click it.
+
+  Step 4: Set a capture filter (optional)
+      Before starting, Capture > Options > enter the capture filter 'tcp port 80' (this
+      captures only HTTP traffic).
+
+  Step 5: Start the capture
+      Click the blue shark-fin button (or Capture > Start). Packets begin to appear.
+
+  Step 6: Generate HTTP traffic
+      In the browser open an HTTP (not HTTPS) page of the lab server, for example
+      http://<lab-server-ip>/ or http://neverssl.com. You can also run: curl
+      http://<lab-server-ip>/ . Submit a form with POST if the lab server has one.
+
+  Step 7: Stop the capture
+      Click the red square Stop button (or Capture > Stop).
+
+  Step 8: Save the capture
+      File > Save As > name it 'http_capture.pcapng'. Compute its hash and record it in
+      the case notes.
+
+  Step 9: Apply a display filter
+      In the filter bar type 'http' and press Enter. Other useful filters:
+      http.request.method == "GET", http.request.method == "POST", http.response.code ==
+      200, ip.addr == <IP>.
+
+  Step 10: Observe the TCP handshake
+      Clear the filter and look at the first three packets of the connection: SYN,
+      SYN-ACK, ACK (the TCP three-way handshake) before the HTTP request.
+
+  Step 11: Analyse a request packet
+      Click an HTTP GET packet. In the middle pane expand 'Hypertext Transfer Protocol'.
+      Note: Request Method, URI, Host, User-Agent, Accept and Cookie headers.
+
+  Step 12: Analyse a response packet
+      Click the matching HTTP response (e.g. HTTP/1.1 200 OK). Note the status code,
+      Server, Content-Type, Content-Length and the body.
+
+  Step 13: Follow the stream
+      Right-click an HTTP packet > Follow > TCP Stream (Ctrl+Alt+Shift+T). The complete
+      request and response conversation is shown in readable form (red = client, blue =
+      server).
+
+  Step 14: Check POST data
+      If a POST packet exists, expand 'HTML Form URL Encoded' to see the submitted
+      fields. This shows why plain HTTP is insecure.
+
+  Step 15: Export HTTP objects
+      File > Export Objects > HTTP. Select a file (image/HTML) and click Save to recover
+      it from the capture.
+
+  Step 16: Use statistics
+      Statistics > Protocol Hierarchy, Conversations, Endpoints and Statistics > HTTP >
+      Requests to summarise the traffic.
+
+  Step 17: Document the analysis
+      Record the source/destination IPs, ports, methods, URLs, status codes, time and
+      packet numbers in the case notes.
+
+OBSERVATION:
+  The capture showed a TCP three-way handshake followed by HTTP GET requests and 200 OK
+  responses. Headers, URLs and any form data were visible in plain text. Follow TCP
+  Stream displayed the full conversation, and objects such as HTML and images could be
+  exported.
+
+CONCLUSION:
+  Wireshark successfully captured and analysed HTTP traffic. Because HTTP is
+  unencrypted, its content can be read from the packets, which shows the value of
+  Wireshark for network forensics and the need for HTTPS.
+
+==============================================================================
+Q7. Volatility: Download, Installation Guide and How to Use It
+==============================================================================
+
+AIM:
+  To install the Volatility memory forensics framework and use it to analyse a RAM dump
+  (such as the one captured in Q4).
+
+REQUIREMENTS:
+  - Windows/Linux PC
+  - Python 3.8 or later (with pip) and Git
+  - A memory dump file (e.g. Case001_RAM.mem)
+  - Internet connection (for the first download of symbol tables)
+
+STEPS TO PERFORM:
+
+  Step 1: Check Python
+      Open Command Prompt/Terminal and run: python --version (Windows) or python3
+      --version (Linux). Install Python 3 from python.org if missing and tick 'Add
+      Python to PATH'.
+
+  Step 2: Download Volatility 3
+      Method A (recommended): git clone
+      https://github.com/volatilityfoundation/volatility3.git Method B: download the ZIP
+      from the same GitHub page and extract it.
+
+  Step 3: Go to the folder
+      cd volatility3
+
+  Step 4: Install the requirements
+      pip install -r requirements.txt (or pip3 install -r requirements.txt).
+      Alternative: install the package directly with 'pip install volatility3', which
+      provides the 'vol' command.
+
+  Step 5: Test the installation
+      Run: python vol.py -h (Windows) or python3 vol.py -h. The help text with the list
+      of plugins should appear.
+
+  Step 6: Copy the memory dump
+      Place the .mem file in a working folder (work on a copy, hash the original and
+      record it).
+
+  Step 7: Identify the OS and image information
+      python vol.py -f Case001_RAM.mem windows.info (shows the Windows version, build,
+      kernel base and system time). Volatility 3 does not need a profile; it downloads
+      the needed symbol table automatically.
+
+  Step 8: List running processes
+      python vol.py -f Case001_RAM.mem windows.pslist and windows.pstree (parent/child
+      view). Note the PID, PPID, process name, start time.
+
+  Step 9: Find hidden processes
+      python vol.py -f Case001_RAM.mem windows.psscan and compare it with pslist. A
+      process present in psscan but not in pslist may be hidden or terminated.
+
+  Step 10: Check network connections
+      python vol.py -f Case001_RAM.mem windows.netscan (shows local/remote IPs, ports,
+      state, owning PID).
+
+  Step 11: Check command lines and DLLs
+      windows.cmdline (arguments used to start each process) and windows.dlllist --pid
+      <PID> (loaded DLLs).
+
+  Step 12: Look for injected code (malware)
+      python vol.py -f Case001_RAM.mem windows.malfind (finds suspicious executable
+      memory regions).
+
+  Step 13: List files and registry data
+      windows.filescan (files in memory), windows.registry.hivelist (loaded registry
+      hives), windows.hashdump (password hashes, only for authorised cases).
+
+  Step 14: Save the output
+      Redirect results to a text file, e.g. python vol.py -f Case001_RAM.mem
+      windows.pslist > pslist.txt. Use -o <folder> with dump plugins (windows.memmap
+      --dump, windows.dumpfiles) to extract items.
+
+  Step 15: Document the findings
+      Record the suspicious processes, IPs, command lines and commands run with the
+      date, time and plugin names in the case notes.
+
+  Volatility 2 note (older, Python 2): python vol.py -f image.mem imageinfo (to find the
+  profile), then python vol.py -f image.mem --profile=Win7SP1x64 pslist. Volatility 3 is
+  the current, supported version and is recommended.
+
+  Linux/Mac memory: use the plugins linux.* or mac.*, with the matching symbol table
+  (ISF file) for that kernel.
+
+OBSERVATION:
+  Volatility 3 was installed and the help menu displayed. The memory image was
+  identified, and the process list, process tree, network connections and command lines
+  were extracted. Differences between pslist and psscan and any malfind hits were noted.
+
+CONCLUSION:
+  Volatility allows detailed analysis of RAM dumps. It recovers processes, network
+  connections, loaded modules and hidden or injected malware that cannot be found from
+  disk analysis alone.
+
+==============================================================================
+Q8. Registry Explorer (Eric Zimmerman's Tools): Windows Registry Analysis
+==============================================================================
+
+AIM:
+  To load Windows registry hives in Registry Explorer and extract forensic artefacts
+  such as USB history, user activity and system information.
+
+REQUIREMENTS:
+  - Windows PC with Registry Explorer (Eric Zimmerman's tools)
+  - .NET runtime required by the version you download (check the download page)
+  - Registry hive files from an image or a live system copy: SYSTEM, SOFTWARE, SAM,
+  SECURITY, NTUSER.DAT, UsrClass.dat
+
+STEPS TO PERFORM:
+
+  Step 1: Download Registry Explorer
+      Go to https://ericzimmerman.github.io/ and download 'Registry Explorer' (zip) from
+      the Tools list. Install the .NET runtime shown on the page if needed.
+
+  Step 2: Extract and run
+      Extract the zip to a folder and run RegistryExplorer.exe as administrator.
+
+  Step 3: Collect the hive files
+      Do not open live hives directly. Export them from the forensic image using FTK
+      Imager or Autopsy: SYSTEM, SOFTWARE, SAM, SECURITY from
+      C:\Windows\System32\config; NTUSER.DAT from C:\Users\<user>\; UsrClass.dat from
+      C:\Users\<user>\AppData\Local\Microsoft\Windows\. Also export the .LOG1/.LOG2
+      files that sit next to each hive.
+
+  Step 4: Load a hive
+      File > Load Hive > select the SYSTEM file. If the hive is 'dirty', keep the .LOG
+      files in the same folder and click Yes when asked to replay the transaction logs,
+      then save the cleaned hive.
+
+  Step 5: Explore the interface
+      Left: the registry key tree. Right-top: values of the selected key. Right-bottom:
+      details, type information and the Data Interpreter. Top: Available bookmarks,
+      Find, Options.
+
+  Step 6: Check system information
+      SYSTEM\ControlSet001\Control\ComputerName\ComputerName (computer name) and
+      SYSTEM\ControlSet001\Control\TimeZoneInformation (time zone). Check
+      'Select\Current' to confirm the active ControlSet.
+
+  Step 7: Check USB device history
+      SYSTEM\ControlSet001\Enum\USBSTOR: note the vendor, product, serial number and the
+      last-write times. Also see Enum\USB and SOFTWARE\Microsoft\Windows Portable
+      Devices\Devices.
+
+  Step 8: Load SOFTWARE hive
+      File > Load Hive > SOFTWARE. Check Microsoft\Windows NT\CurrentVersion (OS name,
+      version, install date, owner) and Microsoft\Windows\CurrentVersion\Uninstall
+      (installed programs).
+
+  Step 9: Check autorun (persistence) entries
+      Software\Microsoft\Windows\CurrentVersion\Run and RunOnce (in both SOFTWARE and
+      NTUSER.DAT). Look for unknown programs.
+
+  Step 10: Load NTUSER.DAT
+      File > Load Hive > NTUSER.DAT. Review RecentDocs, UserAssist (programs run, count
+      and time), TypedURLs, RunMRU, OpenSaveMRU and Wordwheel Query (searched terms).
+
+  Step 11: Use bookmarks and plugins
+      Use 'Available Bookmarks' to jump to forensically important keys. Select a key
+      with a plugin tab (e.g. UserAssist) to see decoded values.
+
+  Step 12: Search the registry
+      Use Find (Ctrl+F) to search for key names, value names, value data or a last-write
+      date/time (for example a USB serial number or a program name).
+
+  Step 13: Check the timestamps
+      Select a key and note its 'Last write timestamp' (shown in UTC). Convert it to IST
+      (UTC + 5:30) in the notes.
+
+  Step 14: Export the results
+      Right-click a key/value > Export or use File > Export to CSV/Excel. Save the
+      results with the case files.
+
+  Step 15: Document the findings
+      Record the hive name, key path, value name, data and timestamp for each artefact
+      in the case notes. Close the hives without modifying them.
+
+OBSERVATION:
+  The hives were loaded and (where needed) the transaction logs were applied. The
+  computer name, time zone, OS details, USB devices, installed programs, run keys and
+  user activity (UserAssist, RecentDocs, TypedURLs) were visible with their last-write
+  timestamps.
+
+CONCLUSION:
+  Registry Explorer gives a fast, read-only view of registry hives. It helps establish
+  system details, connected USB devices, executed programs and user activity, all of
+  which are valuable evidence in a digital forensic investigation.
+
+==============================================================================
+PART B. EXPLANATION OF ALL 8 PRACTICALS
+==============================================================================
+
+Q1 - Autopsy case creation, chain of custody and Section 65B certificate
+  Digital evidence is fragile, so it must be handled in a controlled manner. A sealed
+  USB is first documented and photographed, then connected through a write blocker and
+  copied bit-by-bit into a forensic image. Hash values (MD5/SHA-1/SHA-256) of the
+  original and the image are compared to prove that the copy is exact. Autopsy is then
+  used to create a case and analyse only the image. The chain-of-custody form records
+  every person who handled the evidence, with date, time and purpose, so that the
+  evidence can be shown in court to be untampered. The Section 65B certificate (now
+  Section 63 BSA 2023) is required to make an electronic record admissible as evidence;
+  it states how the record was produced, the device and its proper functioning, and the
+  hash values.
+
+Q2 - Completing and documenting the Autopsy case
+  A case is complete only when the analysis is finished and everything is documented.
+  The examiner reviews the file system, deleted files, file types, extension mismatches,
+  keyword hits, web and USB activity and the timeline, tags important items with
+  comments, exports them with hashes, and generates a report. Evidence handling rules
+  (work on copies, write blocking, hashing, secure storage, updated CoC) preserve
+  integrity. Case notes record who did what, when and how, which makes the work
+  repeatable and defensible.
+
+Q3 - WinHex and Hex Workshop: file headers and hex examination
+  Every file format begins with a fixed signature of bytes called the header or magic
+  number (for example FF D8 FF for JPEG, 25 50 44 46 for PDF). Hex editors display raw
+  bytes with offsets and ASCII text. By reading the header, an examiner can find the
+  true file type even if the extension was changed to hide the file. Footers (such as FF
+  D9 for JPEG) are used in file carving. WinHex can also open disks and images to
+  inspect sectors (MBR, partition table), while Hex Workshop offers searching, checksum
+  and compare functions.
+
+Q4 - FTK Imager: acquiring RAM
+  RAM is volatile evidence. It holds running processes, open network connections,
+  encryption keys, passwords, clipboard data and malware that may never be written to
+  disk. Following the order of volatility, memory is captured first on a live system.
+  FTK Imager (File > Capture Memory) writes the physical memory into a .mem file on an
+  external drive. Using the Lite version from a USB leaves the smallest footprint on the
+  target. The dump is hashed and analysed later offline.
+
+Q5 - Autopsy: download, installation and use
+  Autopsy is the free, open-source graphical front end of The Sleuth Kit. It is
+  downloaded from the official site, installed with the Windows .msi installer, and used
+  by creating a case, adding a data source and running ingest modules. Modules
+  automatically extract and classify data (hash lookup, file type identification,
+  keyword search, web artefacts, EXIF, e-mail). Results are browsed in the tree and
+  result panes, tagged, viewed on a timeline and exported as a report.
+
+Q6 - Wireshark: capture and analysis of HTTP traffic
+  Wireshark is a packet analyser that captures frames from a network interface and
+  decodes the protocols. HTTP is an application-layer protocol working over TCP port 80
+  using request methods (GET, POST) and response codes (200, 404, etc.). Capture filters
+  limit what is recorded; display filters limit what is shown. Follow TCP Stream
+  rebuilds the conversation, and Export Objects recovers transferred files. Since HTTP
+  is not encrypted, credentials and form data are readable, which is why HTTPS is used.
+  Capturing must be done only on authorised networks.
+
+Q7 - Volatility: download, installation and use
+  Volatility is an open-source memory forensics framework. Volatility 3 is written in
+  Python and needs no manual profile; it uses symbol tables (downloaded automatically
+  for Windows). Plugins such as windows.info, pslist, pstree, psscan, netscan, cmdline,
+  dlllist, malfind and filescan analyse a RAM dump to reveal running and hidden
+  processes, network connections, command lines, injected code and files. It is used for
+  malware investigation and incident response.
+
+Q8 - Registry Explorer
+  The Windows Registry is a hierarchical database that stores configuration and user
+  activity. It is split into hive files (SYSTEM, SOFTWARE, SAM, SECURITY, NTUSER.DAT,
+  UsrClass.dat). Each key has a last-write timestamp. Registry Explorer loads hives
+  offline in read-only fashion, replays transaction logs for dirty hives, and offers
+  bookmarks, plugins, searching and export. Important artefacts: USBSTOR (USB devices),
+  Run keys (persistence), UserAssist (programs executed), RecentDocs, TypedURLs,
+  installed programs, time zone and computer name.
+
+==============================================================================
+PART C. POSSIBLE VIVA QUESTIONS WITH ANSWERS
+==============================================================================
+
+--- Q1 ---
+
+  Q1. What is chain of custody?
+      Ans: It is the documented, chronological record of who collected, handled,
+      transferred, analysed and stored the evidence, with date, time and purpose. It
+      proves the evidence was not altered.
+
+  Q2. Why is a write blocker used?
+      Ans: It allows only read commands to reach the evidence device, so no data
+      (including timestamps) is changed on the original.
+
+  Q3. What is a forensic image and why do we analyse it instead of the original?
+      Ans: A forensic image is an exact bit-by-bit copy of the storage media, including
+      deleted and unallocated data. The original is preserved untouched and the analysis
+      is repeatable.
+
+  Q4. What is a hash value and why is it important?
+      Ans: A hash (MD5, SHA-1, SHA-256) is a fixed-length fingerprint of data. If the
+      original and the image have the same hash, the copy is exact; any change gives a
+      different hash.
+
+  Q5. What is a Section 65B certificate?
+      Ans: It is a certificate required under Section 65B of the Indian Evidence Act,
+      1872 (now Section 63 of the Bharatiya Sakshya Adhiniyam, 2023) for the
+      admissibility of electronic records, stating how the record was produced and that
+      the device was working properly.
+
+  Q6. What is the landmark case on Section 65B?
+      Ans: Anvar P.V. v. P.K. Basheer (2014) held the certificate to be mandatory for
+      secondary electronic evidence; Arjun Panditrao Khotkar v. Kailash Gorantyal (2020)
+      reaffirmed it.
+
+  Q7. What must be written on the evidence label/seal?
+      Ans: Case number, evidence number, description, date/time, collector's name and
+      signature, and the seal number.
+
+--- Q2 ---
+
+  Q8. What are ingest modules in Autopsy?
+      Ans: They are plug-in analysers that run automatically on the data source, e.g.
+      Hash Lookup, File Type Identification, Keyword Search, Recent Activity, Exif
+      Parser.
+
+  Q9. Why are case notes needed?
+      Ans: They record every action with time and tool so that the work can be
+      reproduced, checked and defended in court.
+
+  Q10. What is the purpose of tagging in Autopsy?
+      Ans: Tagging marks important files (e.g. Notable Item) and adds comments so that
+      they appear in the final report.
+
+  Q11. What is the Timeline feature used for?
+      Ans: It displays file system and activity events (created, modified, accessed,
+      changed) by date to reconstruct the sequence of events.
+
+  Q12. What is the order of volatility?
+      Ans: Registers/cache, RAM, network state, running processes, disk, remote logs,
+      backups/archives (most volatile first).
+
+  Q13. What is an extension mismatch?
+      Ans: A file whose extension does not match its real signature, for example a JPEG
+      renamed to .txt, often used to hide data.
+
+--- Q3 ---
+
+  Q14. What is a file header (magic number)?
+      Ans: A fixed sequence of bytes at the start of a file that identifies its type,
+      e.g. 4D 5A for EXE, 25 50 44 46 for PDF.
+
+  Q15. What is the header of a JPEG and its footer?
+      Ans: Header FF D8 FF; footer FF D9.
+
+  Q16. Why are PNG, PDF and ZIP signatures given by 89 50 4E 47, 25 50 44 46 and 50 4B
+  03 04?
+      Ans: They are the defined format signatures: ‰PNG, %PDF and PK (Phil Katz, creator
+      of ZIP). DOCX/XLSX are ZIP-based, so they start with PK.
+
+  Q17. What is the MBR signature?
+      Ans: 55 AA at offset 0x1FE (bytes 510 and 511) of sector 0.
+
+  Q18. What is file carving?
+      Ans: Recovering files from unallocated space using their headers and footers
+      without the file system's metadata.
+
+  Q19. What is the difference between a hex editor and a text editor?
+      Ans: A hex editor shows raw bytes in hex with offsets and ASCII, whereas a text
+      editor interprets bytes as characters and may hide non-text data.
+
+  Q20. Why should we open evidence files read-only?
+      Ans: To prevent any accidental modification, which would change the hash and
+      weaken the evidence.
+
+--- Q4 ---
+
+  Q21. Why is RAM acquired first?
+      Ans: It is the most volatile data and is lost on power-off, so it is collected
+      before disk imaging.
+
+  Q22. What information can be found in RAM?
+      Ans: Running and hidden processes, open ports/connections, passwords, encryption
+      keys, command history, loaded DLLs, clipboard data, malware and chat/browser
+      fragments.
+
+  Q23. Why should FTK Imager be run from a USB drive?
+      Ans: To avoid installing software or writing data on the suspect system, which
+      would overwrite memory and alter evidence.
+
+  Q24. What is the size of a RAM dump?
+      Ans: About the same as the installed physical memory (e.g. 8 GB RAM gives about an
+      8 GB .mem file), plus the optional pagefile.
+
+  Q25. Why must the destination be NTFS/exFAT?
+      Ans: FAT32 cannot store a single file larger than 4 GB.
+
+  Q26. What is the pagefile?
+      Ans: A file on disk used as virtual memory; it can hold parts of memory that were
+      swapped out and is useful in analysis.
+
+--- Q5 ---
+
+  Q27. What is Autopsy?
+      Ans: A free, open-source digital forensics platform with a GUI built on The Sleuth
+      Kit.
+
+  Q28. Which file systems does Autopsy support?
+      Ans: NTFS, FAT12/16/32, exFAT, HFS+, ext2/3/4, UFS, ISO9660 and others through The
+      Sleuth Kit.
+
+  Q29. Which image formats can Autopsy open?
+      Ans: E01 (EnCase), raw/dd, AFF, VMDK/VHD virtual disks.
+
+  Q30. What are the data source types in Autopsy?
+      Ans: Disk image or VM file, local disk, logical files, and unallocated space image
+      file.
+
+  Q31. Name some reports Autopsy generates.
+      Ans: HTML report, Excel report, Files report, KML, STIX, Portable case, CSV.
+
+  Q32. What is the difference between Autopsy and The Sleuth Kit?
+      Ans: The Sleuth Kit is a set of command-line tools and libraries; Autopsy is the
+      graphical interface that uses them.
+
+--- Q6 ---
+
+  Q33. What is Wireshark?
+      Ans: A free network protocol analyser used to capture and inspect packets.
+
+  Q34. What is the difference between a capture filter and a display filter?
+      Ans: A capture filter (BPF syntax, e.g. tcp port 80) limits which packets are
+      recorded; a display filter (e.g. http) only limits what is shown from already
+      captured packets.
+
+  Q35. Which port does HTTP use? HTTPS?
+      Ans: HTTP uses TCP port 80; HTTPS uses TCP port 443.
+
+  Q36. What is the TCP three-way handshake?
+      Ans: SYN, SYN-ACK, ACK, which establishes a TCP connection before data (the HTTP
+      request) is sent.
+
+  Q37. What do HTTP status codes 200, 301, 404 and 500 mean?
+      Ans: 200 OK, 301 moved permanently, 404 not found, 500 internal server error.
+
+  Q38. Why can we see passwords in HTTP traffic?
+      Ans: HTTP is plain text, with no encryption, so form data and cookies can be read
+      in packets. HTTPS encrypts them.
+
+  Q39. What is Follow TCP Stream?
+      Ans: A feature that reconstructs and shows the complete conversation between
+      client and server in readable form.
+
+  Q40. What is the default file format of Wireshark captures?
+      Ans: .pcapng (the older format is .pcap).
+
+--- Q7 ---
+
+  Q41. What is Volatility?
+      Ans: An open-source memory forensics framework used to analyse RAM dumps.
+
+  Q42. What is the difference between Volatility 2 and 3?
+      Ans: Volatility 2 is Python 2-based and needs a profile (imageinfo); Volatility 3
+      is Python 3-based and uses automatic symbol tables, with plugin names such as
+      windows.pslist.
+
+  Q43. What is the difference between pslist and psscan?
+      Ans: pslist walks the active process list; psscan scans memory for process
+      structures and can reveal hidden or terminated processes.
+
+  Q44. Which plugin shows network connections?
+      Ans: windows.netscan (netstat/netscan in older versions).
+
+  Q45. Which plugin detects code injection?
+      Ans: windows.malfind.
+
+  Q46. What is a symbol table (ISF)?
+      Ans: A file describing kernel data structures for a given OS build that Volatility
+      3 uses to interpret memory.
+
+  Q47. How do you identify the OS of a memory image in Volatility 3?
+      Ans: Run windows.info (or banners/linux.banner for Linux).
+
+--- Q8 ---
+
+  Q48. What is the Windows Registry?
+      Ans: A hierarchical database storing configuration for the OS, hardware, software
+      and users.
+
+  Q49. Name the main registry hive files and their locations.
+      Ans: SYSTEM, SOFTWARE, SAM, SECURITY in C:\Windows\System32\config; NTUSER.DAT in
+      the user profile folder; UsrClass.dat in AppData\Local\Microsoft\Windows.
+
+  Q50. Where is the USB history stored?
+      Ans: SYSTEM\ControlSet001\Enum\USBSTOR and Enum\USB, along with
+      SOFTWARE\Microsoft\Windows Portable Devices.
+
+  Q51. What is the 'last write time' of a key?
+      Ans: The time (UTC) when the key or one of its values was last changed. It is
+      stored for keys, not for individual values.
+
+  Q52. What are the transaction log files (.LOG1/.LOG2)?
+      Ans: Files that record pending registry changes. If the hive is dirty, replaying
+      them gives the up-to-date data.
+
+  Q53. What is UserAssist?
+      Ans: An NTUSER.DAT artefact (ROT13-encoded) that records GUI programs run by the
+      user, the run count and last execution time.
+
+  Q54. Why should hives not be opened from the live system directly?
+      Ans: Live hives are locked and in use; opening or editing them may alter evidence.
+      Export copies from the image instead.
+
+  Q55. Which keys are used for persistence by malware?
+      Ans: Run and RunOnce keys in HKLM and HKCU, services, and scheduled-task related
+      keys.
+
+--- General (all practicals) ---
+
+  Q56. What are the phases of digital forensics?
+      Ans: Identification, preservation/collection, examination, analysis,
+      documentation/reporting and presentation.
+
+  Q57. What is the difference between live and dead acquisition?
+      Ans: Live acquisition is done on a running system (e.g. RAM capture); dead
+      acquisition is done on a powered-off system, usually by imaging the disk through a
+      write blocker.
+
+  Q58. Which hash algorithms are used in forensics?
+      Ans: MD5, SHA-1 and SHA-256. SHA-256 is preferred because MD5 and SHA-1 have known
+      collision weaknesses; many labs record two hashes.
+
+  Q59. What is a dirty hive or a dirty image?
+      Ans: A dirty hive has unapplied transaction log entries; a 'dirty' system or drive
+      was not cleanly shut down, so the data may be inconsistent.
+
+  Q60. What is anti-forensics?
+      Ans: Techniques used to hide or destroy evidence, such as renaming extensions,
+      encryption, wiping, steganography and timestamp tampering.
+
+==============================================================================
+PART D. DESCRIPTION OF ALL 8 PRACTICALS
+==============================================================================
+
+Practical 1: Case creation, CoC, 65B certificate
+  Tool(s)  : Autopsy, FTK Imager, write blocker
+  About : Documenting and acquiring sealed USB evidence, creating a case and preparing
+  the legal paperwork
+  Output : Autopsy case, verified image, CoC form, 65B certificate
+
+Practical 2: Completing and documenting the case
+  Tool(s)  : Autopsy
+  About : Analysis, tagging, evidence handling, case notes and reporting
+  Output : Tagged items, case notes, HTML/Excel report
+
+Practical 3: File headers and hex examination
+  Tool(s)  : WinHex, Hex Workshop
+  About : Viewing raw bytes, identifying signatures, detecting renamed files
+  Output : Table of file signatures, mismatch detection
+
+Practical 4: RAM acquisition
+  Tool(s)  : FTK Imager (Lite)
+  About : Capturing volatile memory of a live system
+  Output : .mem file (+ pagefile), hash value
+
+Practical 5: Autopsy installation and use
+  Tool(s)  : Autopsy
+  About : Downloading, installing and operating the forensic platform
+  Output : Installed Autopsy, working case and report
+
+Practical 6: HTTP traffic analysis
+  Tool(s)  : Wireshark
+  About : Capturing packets and studying HTTP requests/responses
+  Output : .pcapng file, analysis of GET/POST, status codes, streams
+
+Practical 7: Memory analysis
+  Tool(s)  : Volatility 3
+  About : Installing Volatility and analysing a RAM dump
+  Output : Process list, network connections, malfind output
+
+Practical 8: Registry analysis
+  Tool(s)  : Registry Explorer
+  About : Loading hives and reading registry artefacts
+  Output : USB history, user activity, system information, CSV export
+
+--- End of document ---
